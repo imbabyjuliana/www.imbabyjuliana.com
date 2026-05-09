@@ -1,0 +1,2910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juliana Rose | Profile</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-black: #0a0a0a;
+            --accent: #ff4d6d;
+            --accent-soft: #ff9aac;
+            --surface: rgba(12, 12, 12, 0.78);
+            --surface-strong: rgba(8, 8, 8, 0.92);
+            --surface-soft: rgba(255, 255, 255, 0.07);
+            --text-muted: #aaa;
+            --glass: rgba(255, 255, 255, 0.1);
+            --border: rgba(255, 255, 255, 0.15);
+            --shadow-soft: 0 22px 70px rgba(0, 0, 0, 0.42);
+            --shadow-strong: 0 32px 100px rgba(0, 0, 0, 0.68);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --card-width: 480px; 
+            --page-width: min(1120px, calc(100vw - 48px));
+            --hero-height: min(78vh, 760px);
+            --header-height: 76px;
+            --header-gap: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            background-image:
+                linear-gradient(135deg, rgba(255, 77, 109, 0.08), transparent 28%),
+                linear-gradient(180deg, rgba(255,255,255,0.035), transparent 36%);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            text-rendering: optimizeLegibility;
+        }
+
+        img,
+        video {
+            max-width: 100%;
+        }
+
+        button,
+        a {
+            font: inherit;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        .profile-avatar:focus-visible {
+            outline: 2px solid var(--accent-soft);
+            outline-offset: 4px;
+        }
+
+        ::selection {
+            background: rgba(255, 77, 109, 0.38);
+            color: #fff;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* 1. BLURRED PAGE BACKGROUND */
+        .page-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: url('assets/dp.jpg') center/cover no-repeat;
+            filter: blur(60px) brightness(0.4);
+            transform: scale(1.2); /* Prevents white edges from blur */
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: calc(var(--scroll-progress, 0) * 100%);
+            height: 2px;
+            z-index: 40;
+            background: linear-gradient(90deg, var(--accent), #ffd1dc);
+            box-shadow: 0 0 18px rgba(255, 77, 109, 0.55);
+            transition: width 0.08s linear;
+        }
+
+        /* TOP HEADER */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, rgba(10,10,10,0.86), rgba(10,10,10,0.66));
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+        }
+
+        .site-header.is-scrolled {
+            background: rgba(8, 8, 8, 0.9);
+            border-color: rgba(255,255,255,0.11);
+            box-shadow: 0 14px 40px rgba(0,0,0,0.42);
+        }
+
+        .header-inner {
+            width: var(--page-width);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .header-brand {
+            min-width: 0;
+        }
+
+        .header-name {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            line-height: 1;
+            font-weight: 700;
+            color: #ffe6ed;
+            white-space: nowrap;
+            text-shadow: 0 10px 30px rgba(255, 77, 109, 0.15);
+            animation: fadeSlideDown 0.65s var(--ease) both;
+        }
+
+        /* HERO SECTION */
+        .sticky-card-container {
+            position: fixed;
+            top: calc(var(--header-height) + var(--header-gap));
+            left: 50%;
+            transform: translateX(-50%) translateY(var(--hero-y, 0px));
+            width: min(100%, var(--page-width));
+            height: var(--hero-height);
+            min-height: 520px;
+            z-index: 1;
+            overflow: hidden;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.16);
+            box-shadow: var(--shadow-strong);
+            opacity: var(--hero-opacity, 1);
+            animation: heroIntro 0.9s var(--ease) both;
+        }
+
+        .profile-hero {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 15%;
+            filter: blur(var(--hero-blur, 0px)) brightness(var(--hero-brightness, 1));
+            transform: scale(var(--hero-scale, 1));
+            transition: filter 0.08s linear, transform 0.08s linear;
+        }
+
+        .sticky-card-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background:
+                linear-gradient(90deg, rgba(255,255,255,0.16), transparent 30%, transparent 70%, rgba(255,255,255,0.1)),
+                linear-gradient(to bottom, rgba(0,0,0,0.08), transparent 45%, rgba(0,0,0,0.18));
+            mix-blend-mode: soft-light;
+        }
+
+        .sticky-card-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            z-index: 3;
+            background: linear-gradient(to top, rgba(10,10,10,0.86), rgba(10,10,10,0.18), transparent);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            width: min(100%, var(--page-width));
+            margin: calc(var(--header-height) + var(--header-gap) + var(--hero-height) - 42px) auto 0; 
+            background:
+                linear-gradient(180deg, rgba(16,16,16,0.96), rgba(8,8,8,0.93)),
+                rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(24px) saturate(1.1);
+            padding: 48px 32px;
+            border-radius: 40px 40px 0 0;
+            min-height: 120vh;
+            border: 1px solid rgba(255,255,255,0.13);
+            border-bottom: none;
+            box-shadow: 0 -24px 80px rgba(0,0,0,0.55);
+            animation: panelRise 0.75s var(--ease) 0.08s both;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-align: left;
+            margin-bottom: 25px;
+            animation: contentReveal 0.65s var(--ease) 0.16s both;
+        }
+
+        .profile-avatar {
+            width: 82px;
+            height: 82px;
+            flex: 0 0 82px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 15%;
+            border: 2px solid rgba(255,255,255,0.82);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.42), 0 0 0 6px rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+        }
+
+        .profile-avatar:hover {
+            transform: translateY(-2px) scale(1.05);
+            border-color: #fff;
+            box-shadow: 0 18px 38px rgba(0,0,0,0.5), 0 0 0 7px rgba(255, 77, 109, 0.13);
+        }
+
+        .profile-title {
+            min-width: 0;
+        }
+
+        .name { font-family: 'Caveat', cursive; font-size: 3.8rem; line-height: 0.95; font-weight: 700; margin-bottom: 4px; background: linear-gradient(45deg, #fff, #ffccd5 58%, #ff8fa3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .handle { color: var(--text-muted); letter-spacing: 2px; font-size: 0.8rem; }
+
+        .profile-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .profile-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 10px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.06);
+            color: #eee;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .profile-badge i {
+            color: var(--accent-soft);
+            font-size: 0.72rem;
+        }
+
+        /* 2. COLOURED SOCIAL ICONS */
+        .social-bar { display: flex; justify-content: center; gap: 12px; }
+        .social-btn { width: 25px; height: 25px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), filter 0.3s var(--ease); font-size: 0.7rem; color: white; border: 1px solid rgba(255,255,255,0.1); }
+        
+        .social-btn.instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+        .social-btn.facebook { background: #1877F2; }
+        .social-btn.snapchat { background: #FFFC00; color: #000; } /* Snapchat is yellow/black */
+        
+        .social-btn:hover { transform: translateY(-4px) scale(1.14); filter: saturate(1.12); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .auth-trigger,
+        .user-chip,
+        .sign-out-btn {
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.07);
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 800;
+            transition: transform 0.28s var(--ease), background 0.28s var(--ease), border-color 0.28s var(--ease);
+        }
+
+        .auth-trigger {
+            padding: 8px 13px;
+            background: linear-gradient(135deg, rgba(255,77,109,0.95), rgba(255,154,172,0.72));
+            box-shadow: 0 12px 30px rgba(255,77,109,0.18);
+        }
+
+        .auth-trigger:hover,
+        .user-chip:hover,
+        .sign-out-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255,154,172,0.45);
+        }
+
+        .user-chip {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 10px 5px 5px;
+        }
+
+        .user-chip.is-visible {
+            display: inline-flex;
+        }
+
+        .user-chip img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.58);
+        }
+
+        .sign-out-btn {
+            display: none;
+            padding: 8px 11px;
+            color: #ddd;
+        }
+
+        .sign-out-btn.is-visible {
+            display: inline-flex;
+        }
+
+        /* TAB SYSTEM */
+        .gallery-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+            padding: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            background: rgba(255,255,255,0.045);
+            overflow-x: auto;
+            scrollbar-width: none;
+            animation: contentReveal 0.65s var(--ease) 0.24s both;
+        }
+
+        .gallery-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #777;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 12px;
+            transition: color 0.28s var(--ease), background 0.28s var(--ease), transform 0.28s var(--ease);
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .tab-btn.active {
+            color: white;
+            background: linear-gradient(135deg, rgba(255,77,109,0.95), rgba(255,154,172,0.62));
+            box-shadow: 0 10px 28px rgba(255,77,109,0.18);
+        }
+
+        /* 3. GALLERY GRIDS WITH TITLES */
+        .gallery-section { display: none; }
+        .gallery-section.active:not(.about-section):not(.newsletter-section) { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; animation: contentReveal 0.45s var(--ease) both; }
+
+        .about-section.active,
+        .newsletter-section.active {
+            display: block;
+            animation: contentReveal 0.45s var(--ease) both;
+        }
+
+        .about-copy {
+            max-width: 760px;
+            color: #ddd;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            padding: 18px 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.035));
+        }
+
+        .about-details {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .about-detail {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 16px;
+            background: rgba(255,255,255,0.045);
+            transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease);
+        }
+
+        .about-detail:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 154, 172, 0.34);
+            background: rgba(255,255,255,0.07);
+        }
+
+        .about-label {
+            color: #888;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1.4px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .about-value {
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .newsletter-panel {
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            gap: 24px;
+            padding: 24px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(255,77,109,0.2), transparent 30%),
+                linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.035));
+            box-shadow: 0 18px 54px rgba(0,0,0,0.34);
+        }
+
+        .newsletter-panel::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            pointer-events: none;
+            border-radius: 23px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent 34%);
+            opacity: 0.7;
+        }
+
+        .newsletter-avatar {
+            position: relative;
+            z-index: 1;
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 15%;
+            border: 2px solid rgba(255,255,255,0.86);
+            box-shadow: 0 16px 38px rgba(0,0,0,0.44), 0 0 0 8px rgba(255,255,255,0.05);
+        }
+
+        .newsletter-content {
+            position: relative;
+            z-index: 1;
+            min-width: 0;
+        }
+
+        .newsletter-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-soft);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .newsletter-title {
+            color: #fff;
+            font-size: clamp(1.4rem, 3vw, 2.15rem);
+            line-height: 1.12;
+            margin-bottom: 8px;
+        }
+
+        .newsletter-text {
+            max-width: 640px;
+            color: #cfcfcf;
+            font-size: 0.96rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            max-width: 620px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 0;
+            height: 48px;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 999px;
+            background: rgba(0,0,0,0.34);
+            color: #fff;
+            font-size: 0.95rem;
+            padding: 0 18px;
+            outline: none;
+            transition: border-color 0.28s var(--ease), box-shadow 0.28s var(--ease), background 0.28s var(--ease);
+        }
+
+        .newsletter-input::placeholder {
+            color: #8f8f8f;
+        }
+
+        .newsletter-input:focus {
+            border-color: rgba(255,154,172,0.74);
+            background: rgba(0,0,0,0.48);
+            box-shadow: 0 0 0 5px rgba(255,77,109,0.12);
+        }
+
+        .newsletter-submit {
+            height: 48px;
+            border: none;
+            border-radius: 999px;
+            padding: 0 20px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+            color: #fff;
+            cursor: pointer;
+            font-weight: 800;
+            box-shadow: 0 14px 34px rgba(255,77,109,0.24);
+            transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), filter 0.28s var(--ease);
+        }
+
+        .newsletter-submit:hover {
+            transform: translateY(-2px);
+            filter: saturate(1.08);
+            box-shadow: 0 18px 42px rgba(255,77,109,0.32);
+        }
+
+        .newsletter-message {
+            min-height: 20px;
+            margin-top: 12px;
+            color: #ffc1ce;
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        .media-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 5;
+            display: flex;
+            gap: 7px;
+        }
+
+        .media-action {
+            min-width: 36px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 999px;
+            background: rgba(0,0,0,0.42);
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.72rem;
+            font-weight: 800;
+            backdrop-filter: blur(14px);
+            transition: transform 0.26s var(--ease), background 0.26s var(--ease), border-color 0.26s var(--ease);
+        }
+
+        .media-action:hover {
+            transform: translateY(-2px);
+            background: rgba(255,77,109,0.36);
+            border-color: rgba(255,154,172,0.46);
+        }
+
+        .media-action.is-active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+            border-color: rgba(255,255,255,0.22);
+            box-shadow: 0 10px 24px rgba(255,77,109,0.24);
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 22px;
+            z-index: 12000;
+            max-width: min(92vw, 420px);
+            padding: 12px 16px;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 999px;
+            background: rgba(10,10,10,0.88);
+            color: #fff;
+            box-shadow: 0 18px 58px rgba(0,0,0,0.44);
+            backdrop-filter: blur(18px);
+            font-size: 0.86rem;
+            font-weight: 800;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, 16px);
+            transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+        }
+
+        .toast.is-visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .modal-shell {
+            position: fixed;
+            inset: 0;
+            z-index: 11000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(0,0,0,0.78);
+            backdrop-filter: blur(16px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s var(--ease);
+        }
+
+        .modal-shell.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .auth-card,
+        .comments-card {
+            width: min(94vw, 520px);
+            max-height: 88vh;
+            overflow: auto;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 26px;
+            background:
+                radial-gradient(circle at 10% 0%, rgba(255,77,109,0.18), transparent 30%),
+                rgba(12,12,12,0.96);
+            box-shadow: 0 34px 100px rgba(0,0,0,0.62);
+            padding: 24px;
+            transform: translateY(18px) scale(0.98);
+            transition: transform 0.32s var(--ease);
+        }
+
+        .modal-shell.active .auth-card,
+        .modal-shell.active .comments-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .modal-kicker {
+            color: var(--accent-soft);
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .modal-title {
+            margin-top: 4px;
+            color: #fff;
+            font-size: 1.55rem;
+            line-height: 1.15;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            cursor: pointer;
+            font-size: 1.4rem;
+        }
+
+        .auth-switch {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 6px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 18px;
+        }
+
+        .auth-switch button {
+            border: none;
+            border-radius: 12px;
+            background: transparent;
+            color: #aaa;
+            cursor: pointer;
+            font-weight: 900;
+            padding: 10px;
+        }
+
+        .auth-switch button.active {
+            color: #fff;
+            background: linear-gradient(135deg, rgba(255,77,109,0.95), rgba(255,154,172,0.62));
+        }
+
+        .auth-form {
+            display: none;
+            gap: 12px;
+        }
+
+        .auth-form.active {
+            display: grid;
+        }
+
+        .auth-form label,
+        .comment-form label {
+            color: #d8d8d8;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .auth-form input,
+        .comment-form textarea {
+            width: 100%;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 16px;
+            background: rgba(0,0,0,0.34);
+            color: #fff;
+            outline: none;
+            padding: 13px 14px;
+            font-size: 0.95rem;
+        }
+
+        .auth-form input:focus,
+        .comment-form textarea:focus {
+            border-color: rgba(255,154,172,0.74);
+            box-shadow: 0 0 0 5px rgba(255,77,109,0.12);
+        }
+
+        .form-note,
+        .auth-message,
+        .comments-empty {
+            color: #aaa;
+            font-size: 0.84rem;
+            line-height: 1.5;
+        }
+
+        .primary-action {
+            height: 46px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+            color: #fff;
+            cursor: pointer;
+            font-weight: 900;
+            box-shadow: 0 16px 38px rgba(255,77,109,0.22);
+        }
+
+        .comments-list {
+            display: grid;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .comment-form {
+            display: grid;
+            gap: 10px;
+        }
+
+        .comment-item {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            background: rgba(255,255,255,0.045);
+        }
+
+        .comment-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .comment-meta {
+            color: var(--accent-soft);
+            font-size: 0.78rem;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+
+        .comment-body {
+            color: #eee;
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+
+        .media-item {
+            aspect-ratio: 1/1;
+            background: #151515;
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 12px 34px rgba(0,0,0,0.32);
+            transform: translateZ(0);
+            transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+
+        .media-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent 36%);
+            opacity: 0;
+            transition: opacity 0.35s var(--ease);
+        }
+
+        .media-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s var(--ease), filter 0.35s var(--ease); }
+        
+        /* Media Title Overlay */
+        .media-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 3;
+            padding: 46px 12px 12px;
+            background: linear-gradient(to top, rgba(0,0,0,0.88), rgba(0,0,0,0.18), transparent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+        }
+
+        .media-item:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255,154,172,0.34);
+            box-shadow: 0 20px 48px rgba(0,0,0,0.46);
+        }
+
+        .media-item:hover::before {
+            opacity: 1;
+        }
+
+        .media-item:hover img { transform: scale(1.09); filter: saturate(1.08) contrast(1.02); }
+
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.48);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.18);
+            font-size: 1.2rem;
+            color: white;
+            z-index: 4;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+            box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+            transition: transform 0.35s var(--ease), background 0.35s var(--ease);
+        }
+
+        .media-item:hover .play-overlay {
+            transform: translate(-50%, -50%) scale(1.08);
+            background: rgba(255,77,109,0.68);
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background:
+                linear-gradient(180deg, rgba(0,0,0,0.92), rgba(0,0,0,0.98)),
+                rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(14px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s var(--ease);
+        }
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #lightbox-container {
+            width: 100%;
+            max-width: min(94vw, 1420px);
+            display: flex;
+            justify-content: center;
+        }
+        .lightbox-viewer {
+            width: 100%;
+            min-height: min(84vh, 860px);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
+            align-items: stretch;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 20px;
+            background: rgba(29,31,37,0.98);
+            box-shadow: 0 34px 110px rgba(0,0,0,0.68);
+            transform: translateY(14px) scale(0.98);
+            transition: transform 0.32s var(--ease);
+        }
+
+        .lightbox-viewer.is-simple {
+            width: auto;
+            min-height: 0;
+            display: flex;
+            overflow: visible;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .lightbox.active .lightbox-viewer {
+            transform: translateY(0) scale(1);
+        }
+        .lightbox-media-frame {
+            width: 100%;
+            max-width: 100%;
+            min-height: 100%;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            background: #050505;
+        }
+        .lightbox-content {
+            display: block;
+            max-width: 100%;
+            max-height: min(84vh, 860px);
+            object-fit: contain;
+        }
+
+        .lightbox-viewer.is-simple .lightbox-media-frame {
+            min-height: 0;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 18px;
+            box-shadow: 0 28px 80px rgba(0,0,0,0.65);
+        }
+
+        .custom-video-player {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            min-height: min(84vh, 860px);
+            background:
+                radial-gradient(circle at 50% 35%, rgba(255,77,109,0.12), transparent 42%),
+                #020202;
+        }
+        .custom-video-player .lightbox-content {
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            object-fit: contain;
+            background: #020202;
+        }
+        .video-center-toggle {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            border: none;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+        }
+        .video-center-toggle span {
+            width: 72px;
+            height: 72px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            background: rgba(0,0,0,0.42);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+            transition: transform 0.28s var(--ease), background 0.28s var(--ease), opacity 0.28s var(--ease);
+        }
+        .custom-video-player.is-playing .video-center-toggle span {
+            opacity: 0;
+            transform: scale(0.82);
+        }
+        .custom-video-player:hover .video-center-toggle span,
+        .custom-video-player:focus-within .video-center-toggle span {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .video-controls {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 14px;
+            z-index: 4;
+            display: grid;
+            grid-template-columns: auto 1fr auto auto auto;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 18px;
+            background: rgba(10,10,10,0.62);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.38);
+            backdrop-filter: blur(18px) saturate(1.1);
+            transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+        }
+        .custom-video-player.is-playing:not(:hover):not(:focus-within) .video-controls {
+            opacity: 0.24;
+            transform: translateY(8px);
+        }
+        .video-control-btn {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease);
+        }
+        .video-control-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255,77,109,0.24);
+            border-color: rgba(255,154,172,0.45);
+        }
+        .video-progress {
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent) var(--progress, 0%), rgba(255,255,255,0.34) var(--progress, 0%));
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        .video-progress::-webkit-slider-thumb {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border: 3px solid #ffd4dc;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 6px rgba(255,77,109,0.18), 0 8px 18px rgba(0,0,0,0.42);
+        }
+        .video-progress::-moz-range-track {
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.34);
+        }
+        .video-progress::-moz-range-progress {
+            height: 6px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+        .video-progress::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            border: 3px solid #ffd4dc;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 6px rgba(255,77,109,0.18), 0 8px 18px rgba(0,0,0,0.42);
+        }
+        .video-time {
+            min-width: 76px;
+            color: #f7f7f7;
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+        .video-loader {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: none;
+            place-items: center;
+            pointer-events: none;
+            background: rgba(0,0,0,0.12);
+        }
+        .custom-video-player.is-loading .video-loader {
+            display: grid;
+        }
+        .video-loader::before {
+            content: '';
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.22);
+            border-top-color: var(--accent-soft);
+            animation: spin 0.8s linear infinite;
+        }
+
+        .preview-panel {
+            min-height: 0;
+            min-width: 0;
+            display: grid;
+            grid-template-rows: auto 1fr auto auto;
+            background: #1d1f25;
+        }
+
+        .preview-header,
+        .preview-actions,
+        .preview-comment-form {
+            padding: 18px;
+        }
+
+        .preview-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .preview-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .preview-author img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 0 3px rgba(255,154,172,0.2);
+        }
+
+        .preview-author strong {
+            display: block;
+            color: #fff;
+            font-size: 0.98rem;
+        }
+
+        .preview-author span {
+            display: block;
+            color: #c7c7c7;
+            font-size: 0.82rem;
+            margin-top: 2px;
+        }
+
+        .preview-more {
+            color: #fff;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+        }
+
+        .preview-body {
+            min-height: 0;
+            overflow: auto;
+            padding: 18px;
+        }
+
+        .preview-caption-row,
+        .preview-comment {
+            display: grid;
+            grid-template-columns: 42px 1fr;
+            gap: 12px;
+        }
+
+        .preview-caption-row {
+            margin-bottom: 18px;
+        }
+
+        .preview-caption-row img,
+        .preview-comment img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .preview-caption-text strong,
+        .preview-comment strong {
+            color: #fff;
+            font-size: 0.92rem;
+        }
+
+        .preview-caption-text p,
+        .preview-comment p {
+            color: #ededed;
+            line-height: 1.45;
+            margin-top: 4px;
+            overflow-wrap: anywhere;
+        }
+
+        .preview-caption-time,
+        .preview-comment-time {
+            display: block;
+            color: #9ca0aa;
+            font-size: 0.78rem;
+            margin-top: 8px;
+        }
+
+        .preview-comments {
+            display: grid;
+            gap: 14px;
+        }
+
+        .preview-empty {
+            color: #aeb2bc;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            padding: 10px 0;
+        }
+
+        .preview-actions {
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .preview-action-row {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 12px;
+        }
+
+        .preview-action-row button {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border: none;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font-size: 1.6rem;
+            transition: transform 0.24s var(--ease), color 0.24s var(--ease);
+        }
+
+        .preview-action-row button:hover {
+            transform: translateY(-2px);
+            color: var(--accent-soft);
+        }
+
+        .preview-action-row button.is-active {
+            color: var(--accent);
+        }
+
+        .preview-save {
+            margin-left: auto;
+        }
+
+        .preview-stats {
+            display: grid;
+            gap: 4px;
+            color: #fff;
+            font-size: 0.92rem;
+            font-weight: 800;
+        }
+
+        .preview-stats span {
+            color: #b9bdc8;
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        .preview-comment-form {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .preview-comment-form i {
+            color: #fff;
+            font-size: 1.35rem;
+        }
+
+        .preview-comment-form input {
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+
+        .preview-comment-form input::placeholder {
+            color: #aeb2bc;
+        }
+
+        .preview-comment-form button {
+            border: none;
+            background: transparent;
+            color: #d7d9e0;
+            cursor: pointer;
+            font-weight: 900;
+        }
+
+        .preview-comment-form button:hover {
+            color: var(--accent-soft);
+        }
+
+        .preview-panel ::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        .preview-panel ::-webkit-scrollbar-thumb {
+            border-radius: 999px;
+            background: rgba(255,255,255,0.22);
+        }
+        .lightbox-caption {
+            width: min(100%, 760px);
+            padding: 14px 16px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+            box-shadow: 0 18px 60px rgba(0,0,0,0.35);
+            backdrop-filter: blur(18px);
+        }
+        .lightbox-caption-kicker {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--accent);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+        }
+        .lightbox-caption-title {
+            display: block;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+        .close-lightbox {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 50%;
+            padding: 0;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(16px);
+            font-size: 2.1rem;
+            line-height: 1;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.28s var(--ease), background 0.28s var(--ease);
+        }
+
+        .close-lightbox:hover {
+            transform: rotate(90deg) scale(1.05);
+            background: rgba(255,77,109,0.28);
+        }
+
+        @keyframes fadeSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroIntro {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(16px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(var(--hero-y, 0px)) scale(1);
+            }
+        }
+
+        @keyframes panelRise {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes contentReveal {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 500px) {
+            :root {
+                --card-width: 100%;
+                --hero-height: 78vh;
+                --header-height: 68px;
+                --header-gap: 0px;
+                --page-width: 100%;
+            }
+            .header-inner {
+                padding: 0 14px;
+            }
+            .header-name {
+                font-size: 1.65rem;
+            }
+            .social-bar {
+                gap: 9px;
+            }
+            .social-btn {
+                width: 25px;
+                height: 25px;
+                font-size: 0.7rem;
+            }
+            .header-actions {
+                gap: 8px;
+            }
+            .auth-trigger {
+                padding: 7px 10px;
+                font-size: 0.72rem;
+            }
+            .user-chip span,
+            .sign-out-btn {
+                display: none;
+            }
+            .media-actions {
+                top: 8px;
+                right: 8px;
+                gap: 5px;
+            }
+            .media-action {
+                min-width: 32px;
+                height: 31px;
+                font-size: 0.68rem;
+            }
+            .auth-card,
+            .comments-card {
+                padding: 20px;
+                border-radius: 22px;
+            }
+            .auth-switch {
+                grid-template-columns: 1fr;
+            }
+            .gallery-tabs {
+                gap: 6px;
+            }
+            .tab-btn {
+                padding: 8px 8px;
+                font-size: 0.8rem;
+            }
+            .lightbox {
+                padding: 12px;
+                align-items: flex-start;
+                overflow: auto;
+            }
+            #lightbox-container {
+                margin-top: 58px;
+            }
+            .lightbox-viewer {
+                min-height: 0;
+                grid-template-columns: 1fr;
+                overflow: hidden;
+                border-radius: 18px;
+            }
+            .lightbox-media-frame {
+                min-height: 0;
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            .lightbox-content {
+                width: 100%;
+                max-height: 42vh;
+            }
+            .custom-video-player {
+                width: 100%;
+                min-height: 38vh;
+                max-height: 42vh;
+            }
+            .video-controls {
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+                grid-template-columns: auto 1fr auto;
+                gap: 8px;
+                padding: 10px;
+                border-radius: 16px;
+            }
+            .video-control-btn {
+                width: 34px;
+                height: 34px;
+            }
+            .video-time {
+                display: none;
+            }
+            .video-fullscreen {
+                display: none;
+            }
+            .video-center-toggle span {
+                width: 62px;
+                height: 62px;
+            }
+            .preview-panel {
+                max-height: none;
+            }
+            .preview-header,
+            .preview-actions,
+            .preview-comment-form {
+                padding: 14px;
+            }
+            .preview-body {
+                max-height: 190px;
+                padding: 14px;
+            }
+            .preview-author img {
+                width: 44px;
+                height: 44px;
+            }
+            .preview-action-row {
+                gap: 10px;
+                margin-bottom: 10px;
+            }
+            .preview-action-row button {
+                width: 34px;
+                height: 34px;
+                font-size: 1.38rem;
+            }
+            .preview-stats {
+                font-size: 0.86rem;
+            }
+            .preview-comment-form {
+                grid-template-columns: auto 1fr auto;
+            }
+            .lightbox-caption {
+                padding: 12px 14px;
+                border-radius: 16px;
+            }
+            .close-lightbox {
+                top: 16px;
+                right: 18px;
+                font-size: 2.2rem;
+            }
+            .sticky-card-container {
+                top: var(--header-height);
+                width: 100%;
+                min-height: 560px;
+                border-radius: 0;
+            }
+            .main-content {
+                width: 100%;
+                margin-top: calc(var(--header-height) + var(--hero-height) - 34px);
+                padding: 40px 15px;
+                border-radius: 35px 35px 0 0;
+            }
+            .profile-header {
+                gap: 12px;
+            }
+            .profile-avatar {
+                width: 68px;
+                height: 68px;
+                flex-basis: 68px;
+            }
+            .name {
+                font-size: 3rem;
+            }
+            .about-details {
+                grid-template-columns: 1fr;
+            }
+            .newsletter-panel {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                padding: 20px;
+                text-align: center;
+            }
+            .newsletter-avatar {
+                width: 96px;
+                height: 96px;
+                justify-self: center;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+            .newsletter-input {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+            .newsletter-submit {
+                width: 100%;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .gallery-section.active:not(.about-section):not(.newsletter-section) {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Blurred Background Layer -->
+    <div class="page-background"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-brand">
+                <div class="header-name">Juliana Rose</div>
+            </div>
+            <div class="header-actions">
+                <div class="social-bar">
+                    <a href="https://www.instagram.com/juliana_rose._/" class="social-btn instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/imbabyjuliana/" class="social-btn facebook" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.snapchat.com/@imbabyjuliana" class="social-btn snapchat" aria-label="Snapchat"><i class="fab fa-snapchat-ghost"></i></a>
+                </div>
+                <button class="auth-trigger" id="authTrigger" type="button">Sign in</button>
+                <button class="user-chip" id="userChip" type="button">
+                    <img src="assets/dp.jpg" alt="" id="userChipAvatar">
+                    <span id="userChipName">@profile</span>
+                </button>
+                <button class="sign-out-btn" id="signOutBtn" type="button">Sign out</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="sticky-card-container" id="card">
+        <img src="assets/dp.jpg" class="profile-hero" alt="Juliana Rose featured portrait" fetchpriority="high">
+    </div>
+
+    <main class="main-content">
+        <div class="profile-header">
+            <img src="assets/dp.jpg" class="profile-avatar" alt="Juliana Rose" data-full="assets/dp.jpg">
+            <div class="profile-title">
+                <h1 class="name">Juliana Rose</h1>
+                <p class="handle">@juliana_rose._</p>
+                <div class="profile-badges" aria-label="Profile highlights">
+                    <span class="profile-badge"><i class="fas fa-lock"></i> Exclusive Media</span>
+                    <span class="profile-badge"><i class="fas fa-heart"></i> Fan Updates</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-tabs" role="tablist" aria-label="Profile sections">
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="about-section" data-target="about-section">About</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="newsletter-section" data-target="newsletter-section">Newsletter</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="photo-gallery" data-target="photo-gallery">Exclusive Photos</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="video-gallery" data-target="video-gallery">Exclusive Videos</button>
+        </div>
+
+        <!-- ABOUT SECTION -->
+        <div id="about-section" class="gallery-section about-section active" role="tabpanel">
+            <p class="about-copy">
+                Hi, I am Juliana Rose. I share curated photo sets, short videos, and personal updates for fans who want a closer look at my world.
+            </p>
+            <div class="about-details">
+                <div class="about-detail">
+                    <div class="about-label">Content</div>
+                    <div class="about-value">Photos & videos</div>
+                </div>
+                <div class="about-detail">
+                    <div class="about-label">Style</div>
+                    <div class="about-value">Soft, personal, exclusive</div>
+                </div>
+                <div class="about-detail">
+                    <div class="about-label">Updates</div>
+                    <div class="about-value">Fresh drops regularly</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEWSLETTER SECTION -->
+        <div id="newsletter-section" class="gallery-section newsletter-section" role="tabpanel">
+            <div class="newsletter-panel">
+                <img src="assets/dp.jpg" class="newsletter-avatar" alt="Juliana Rose newsletter portrait" loading="lazy">
+                <div class="newsletter-content">
+                    <span class="newsletter-kicker"><i class="fas fa-envelope"></i> Private List</span>
+                    <h2 class="newsletter-title">Subscribe for new drops</h2>
+                    <p class="newsletter-text">
+                        Get a quiet heads-up whenever new photos, videos, and personal updates are added.
+                    </p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <label class="sr-only" for="newsletterEmail">Email address</label>
+                        <input class="newsletter-input" id="newsletterEmail" name="email" type="email" placeholder="Enter your email" autocomplete="email" required>
+                        <button class="newsletter-submit" type="submit">Subscribe</button>
+                    </form>
+                    <p class="newsletter-message" id="newsletterMessage" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. PHOTO SECTION WITH TITLES -->
+        <div id="photo-gallery" class="gallery-section" role="tabpanel">
+            <div class="media-item" data-type="image" data-full="assets/photo 1.jpg">
+                <img src="assets/photo 1.jpg" alt="Exclusive photo preview 1" loading="lazy">
+                <div class="media-info">Good morning 💖</div>
+            </div>
+            <div class="media-item" data-type="image" data-full="assets/photo 2.jpg">
+                <img src="assets/photo 2.jpg" alt="Exclusive photo preview 2" loading="lazy">
+                <div class="media-info">Do you like it? 🥰</div>
+            </div>
+            <div class="media-item" data-type="image" data-full="assets/photo 3.jpg">
+                <img src="assets/photo 3.jpg" alt="Exclusive photo preview 3" loading="lazy">
+                <div class="media-info">Beautiful sunny mornings🥰</div>
+            </div>
+            <div class="media-item" data-type="image" data-full="assets/photo 4.jpg">
+                <img src="assets/photo 4.jpg" alt="Exclusive photo preview 4" loading="lazy">
+                <div class="media-info">My legs look pretty good in these nylon tights 🎀</div>
+            </div>
+            <div class="media-item" data-type="image" data-full="assets/photo 5.jpg">
+                <img src="assets/photo 5.jpg" alt="Exclusive photo preview 5" loading="lazy">
+                <div class="media-info">Soft light set</div>
+            </div>
+            <div class="media-item" data-type="image" data-full="assets/photo 6.png">
+                <img src="assets/photo 6.png" alt="Exclusive photo preview 6" loading="lazy">
+                <div class="media-info">Quiet little moment</div>
+            </div>
+        </div>
+
+        <!-- 3. VIDEO SECTION WITH TITLES -->
+        <div id="video-gallery" class="gallery-section" role="tabpanel">
+            <div class="media-item" data-type="video" data-full="assets/video 1.mp4">
+                <img src="assets/video 1 thumbnail.png" alt="Exclusive video preview 1" loading="lazy">
+                <div class="play-overlay"><i class="fas fa-play"></i></div>
+                <div class="media-info">This could be us. 🤫</div>
+            </div>
+            <div class="media-item" data-type="video" data-full="assets/video 2.mp4">
+                <img src="assets/video 2 thumbnail.png" alt="Exclusive video preview 2" loading="lazy">
+                <div class="play-overlay"><i class="fas fa-play"></i></div>
+                <div class="media-info">Your Girlfriend In A Cute Robe Wants To Have Fun With You'👅</div>
+            </div>
+            <div class="media-item" data-type="video" data-full="assets/video 3.mp4">
+                <img src="assets/video 3 thumbnail.png" alt="Exclusive video preview 3" loading="lazy">
+                <div class="play-overlay"><i class="fas fa-play"></i></div>
+                <div class="media-info">A little surprise</div>
+            </div>
+        </div>
+
+        <div style="height: 100px;"></div>
+    </main>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+        <button class="close-lightbox" id="closeLightbox" type="button" aria-label="Close preview">&times;</button>
+        <div id="lightbox-container"></div>
+    </div>
+
+    <div class="modal-shell" id="authModal" aria-hidden="true">
+        <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-kicker">Member Access</div>
+                    <h2 class="modal-title" id="authTitle">Sign in or create profile</h2>
+                </div>
+                <button class="modal-close" type="button" data-close-modal="authModal" aria-label="Close auth">&times;</button>
+            </div>
+
+            <div class="auth-switch" role="tablist" aria-label="Authentication forms">
+                <button class="active" type="button" data-auth-view="signin">Sign in</button>
+                <button type="button" data-auth-view="signup">Sign up</button>
+                <button type="button" data-auth-view="profile">Profile</button>
+            </div>
+
+            <form class="auth-form active" id="signInForm" data-auth-panel="signin">
+                <label for="signInEmail">Email</label>
+                <input id="signInEmail" type="email" autocomplete="email" required>
+                <label for="signInPassword">Password</label>
+                <input id="signInPassword" type="password" autocomplete="current-password" required>
+                <button class="primary-action" type="submit">Sign in</button>
+                <p class="form-note">Use your Supabase email/password account to sync likes, comments, and profile details.</p>
+            </form>
+
+            <form class="auth-form" id="signUpForm" data-auth-panel="signup">
+                <label for="signUpUsername">Username</label>
+                <input id="signUpUsername" type="text" placeholder="@yourname" autocomplete="nickname" required>
+                <label for="signUpEmail">Email</label>
+                <input id="signUpEmail" type="email" autocomplete="email" required>
+                <label for="signUpPassword">Password</label>
+                <input id="signUpPassword" type="password" autocomplete="new-password" minlength="6" required>
+                <label for="signUpAvatar">Profile picture</label>
+                <input id="signUpAvatar" type="file" accept="image/*">
+                <button class="primary-action" type="submit">Create account</button>
+                <p class="form-note">Usernames are saved with @ and can use letters, numbers, and underscores.</p>
+            </form>
+
+            <form class="auth-form" id="profileForm" data-auth-panel="profile">
+                <label for="profileUsername">Username</label>
+                <input id="profileUsername" type="text" placeholder="@yourname" autocomplete="nickname" required>
+                <label for="profileAvatarInput">Custom profile picture</label>
+                <input id="profileAvatarInput" type="file" accept="image/*">
+                <button class="primary-action" type="submit">Save profile</button>
+                <p class="form-note">Upload a square image for best results. Your avatar appears in comments and the header.</p>
+            </form>
+
+            <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <div class="modal-shell" id="commentsModal" aria-hidden="true">
+        <div class="comments-card" role="dialog" aria-modal="true" aria-labelledby="commentsTitle">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-kicker">Conversation</div>
+                    <h2 class="modal-title" id="commentsTitle">Comments</h2>
+                </div>
+                <button class="modal-close" type="button" data-close-modal="commentsModal" aria-label="Close comments">&times;</button>
+            </div>
+            <div class="comments-list" id="commentsList"></div>
+            <form class="comment-form" id="commentForm">
+                <label for="commentBody">Add a comment</label>
+                <textarea id="commentBody" rows="3" maxlength="500" placeholder="Share your thoughts..." required></textarea>
+                <button class="primary-action" type="submit">Post comment</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const hero = document.querySelector('.profile-hero');
+        const siteHeader = document.querySelector('.site-header');
+        const scrollProgress = document.querySelector('.scroll-progress');
+        let ticking = false;
+
+        const updateScrollEffects = () => {
+            const progress = Math.min(window.scrollY / 520, 1);
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const pageProgress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+            hero.style.setProperty('--hero-blur', `${progress * 12}px`);
+            hero.style.setProperty('--hero-brightness', `${1 - progress * 0.25}`);
+            hero.style.setProperty('--hero-scale', `${1 + progress * 0.035}`);
+            hero.parentElement.style.setProperty('--hero-y', `${progress * -14}px`);
+            hero.parentElement.style.setProperty('--hero-opacity', `${1 - progress * 0.22}`);
+            scrollProgress.style.setProperty('--scroll-progress', pageProgress);
+            siteHeader.classList.toggle('is-scrolled', window.scrollY > 18);
+            ticking = false;
+        };
+
+        const requestScrollUpdate = () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateScrollEffects);
+                ticking = true;
+            }
+        };
+
+        updateScrollEffects();
+        window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+
+        // Tab switching
+        const tabs = document.querySelectorAll('.tab-btn');
+        const sections = document.querySelectorAll('.gallery-section');
+        const activateTab = (tab) => {
+            tabs.forEach(t => {
+                const isActive = t === tab;
+                t.classList.toggle('active', isActive);
+                t.setAttribute('aria-selected', isActive);
+            });
+            sections.forEach(section => {
+                const isActive = section.id === tab.dataset.target;
+                section.classList.toggle('active', isActive);
+                section.setAttribute('aria-hidden', !isActive);
+            });
+        };
+
+        sections.forEach(section => {
+            section.setAttribute('aria-hidden', !section.classList.contains('active'));
+        });
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => activateTab(tab));
+            tab.addEventListener('keydown', (event) => {
+                const tabList = Array.from(tabs);
+                const currentIndex = tabList.indexOf(tab);
+                if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    const offset = event.key === 'ArrowRight' ? 1 : -1;
+                    const nextTab = tabList[(currentIndex + offset + tabList.length) % tabList.length];
+                    nextTab.focus();
+                    activateTab(nextTab);
+                }
+            });
+        });
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxContainer = document.getElementById('lightbox-container');
+        const mediaItems = document.querySelectorAll('.media-item');
+        const profileAvatar = document.querySelector('.profile-avatar');
+        const newsletterForm = document.getElementById('newsletterForm');
+        const newsletterMessage = document.getElementById('newsletterMessage');
+        const authTrigger = document.getElementById('authTrigger');
+        const userChip = document.getElementById('userChip');
+        const userChipAvatar = document.getElementById('userChipAvatar');
+        const userChipName = document.getElementById('userChipName');
+        const signOutBtn = document.getElementById('signOutBtn');
+        const authModal = document.getElementById('authModal');
+        const commentsModal = document.getElementById('commentsModal');
+        const authMessage = document.getElementById('authMessage');
+        const signInForm = document.getElementById('signInForm');
+        const signUpForm = document.getElementById('signUpForm');
+        const profileForm = document.getElementById('profileForm');
+        const profileUsername = document.getElementById('profileUsername');
+        const profileAvatarInput = document.getElementById('profileAvatarInput');
+        const commentsTitle = document.getElementById('commentsTitle');
+        const commentsList = document.getElementById('commentsList');
+        const commentForm = document.getElementById('commentForm');
+        const commentBody = document.getElementById('commentBody');
+        const toast = document.getElementById('toast');
+
+        const SUPABASE_CONFIG = {
+            url: 'https://bqvjhtnlpqjidqbsxyve.supabase.co',
+            anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxdmpodG5scHFqaWRxYnN4eXZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI0MTUsImV4cCI6MjA5MzkyODQxNX0.TXLsf3lkW3u4IKqpmhFebVw5SmHXglJRtnIVzG3KGlE',
+            avatarBucket: 'avatars'
+        };
+
+        const isSupabaseConfigured = !SUPABASE_CONFIG.url.includes('YOUR_') && !SUPABASE_CONFIG.anonKey.includes('YOUR_');
+        const supabaseClient = isSupabaseConfigured && window.supabase
+            ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
+            : null;
+        let currentUser = null;
+        let currentProfile = null;
+        let activeCommentItem = null;
+        let toastTimer;
+
+        const showToast = (message) => {
+            toast.textContent = message;
+            toast.classList.add('is-visible');
+            window.clearTimeout(toastTimer);
+            toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 3200);
+        };
+
+        const escapeHTML = (value) => String(value).replace(/[&<>"']/g, char => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        }[char]));
+
+        const setAuthMessage = (message) => {
+            authMessage.textContent = message;
+        };
+
+        const openModal = (modal) => {
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeModal = (modal) => {
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            if (!lightbox.classList.contains('active')) {
+                document.body.style.overflow = 'auto';
+            }
+        };
+
+        const switchAuthView = (view) => {
+            document.querySelectorAll('[data-auth-view]').forEach(button => {
+                button.classList.toggle('active', button.dataset.authView === view);
+            });
+            document.querySelectorAll('[data-auth-panel]').forEach(panel => {
+                panel.classList.toggle('active', panel.dataset.authPanel === view);
+            });
+            setAuthMessage(isSupabaseConfigured ? '' : 'Add your Supabase URL and anon key in index.html, then run supabase-schema.sql.');
+        };
+
+        const normalizeUsername = (value) => {
+            const normalized = value.trim().replace(/^@?/, '@');
+            if (!/^@[A-Za-z0-9_]{3,24}$/.test(normalized)) {
+                throw new Error('Use @ plus 3-24 letters, numbers, or underscores.');
+            }
+            return normalized;
+        };
+
+        const requireSupabase = () => {
+            if (supabaseClient) return true;
+            switchAuthView('signin');
+            openModal(authModal);
+            setAuthMessage('Supabase is not connected yet. Add your URL and anon key, then run supabase-schema.sql.');
+            return false;
+        };
+
+        const requireUser = () => {
+            if (!requireSupabase()) return false;
+            if (currentUser) return true;
+            switchAuthView('signin');
+            openModal(authModal);
+            setAuthMessage('Please sign in to use likes, comments, shares, and profile settings.');
+            return false;
+        };
+
+        const uploadAvatar = async (file) => {
+            if (!file || !currentUser) return currentProfile?.avatar_url || '';
+            const extension = file.name.split('.').pop() || 'jpg';
+            const path = `${currentUser.id}/avatar-${Date.now()}.${extension}`;
+            const { error } = await supabaseClient.storage
+                .from(SUPABASE_CONFIG.avatarBucket)
+                .upload(path, file, { upsert: true, contentType: file.type });
+
+            if (error) throw error;
+
+            const { data } = supabaseClient.storage
+                .from(SUPABASE_CONFIG.avatarBucket)
+                .getPublicUrl(path);
+            return data.publicUrl;
+        };
+
+        const upsertProfile = async (username, avatarUrl = currentProfile?.avatar_url || '') => {
+            const payload = {
+                id: currentUser.id,
+                username,
+                avatar_url: avatarUrl || null,
+                updated_at: new Date().toISOString()
+            };
+            const { data, error } = await supabaseClient
+                .from('profiles')
+                .upsert(payload)
+                .select()
+                .single();
+
+            if (error) throw error;
+            currentProfile = data;
+            updateAuthUI();
+        };
+
+        const loadProfile = async () => {
+            if (!supabaseClient || !currentUser) {
+                currentProfile = null;
+                return;
+            }
+
+            const { data, error } = await supabaseClient
+                .from('profiles')
+                .select('*')
+                .eq('id', currentUser.id)
+                .maybeSingle();
+
+            if (error) {
+                console.warn(error);
+                currentProfile = null;
+                return;
+            }
+
+            currentProfile = data || {
+                id: currentUser.id,
+                username: currentUser.user_metadata?.username || `@user_${currentUser.id.slice(0, 6)}`,
+                avatar_url: null
+            };
+            profileUsername.value = currentProfile.username;
+        };
+
+        const updateAuthUI = () => {
+            const signedIn = Boolean(currentUser);
+            authTrigger.style.display = signedIn ? 'none' : 'inline-flex';
+            userChip.classList.toggle('is-visible', signedIn);
+            signOutBtn.classList.toggle('is-visible', signedIn);
+
+            if (signedIn) {
+                const username = currentProfile?.username || currentUser.email;
+                const avatarUrl = currentProfile?.avatar_url || 'assets/dp.jpg';
+                userChipName.textContent = username;
+                userChipAvatar.src = avatarUrl;
+                profileUsername.value = currentProfile?.username || '';
+            }
+        };
+
+        const refreshAuthState = async () => {
+            if (!supabaseClient) {
+                updateAuthUI();
+                return;
+            }
+
+            const { data } = await supabaseClient.auth.getSession();
+            currentUser = data.session?.user || null;
+            await loadProfile();
+            updateAuthUI();
+            await loadSocialData();
+        };
+
+        const getMediaId = (item) => {
+            if (!item.dataset.mediaId) item.dataset.mediaId = item.dataset.full;
+            return item.dataset.mediaId;
+        };
+
+        const getMediaTitle = (item) => item.querySelector('.media-info')?.textContent.trim() || 'Exclusive media';
+
+        const updateMediaActionUI = (item, { likes, comments, shares, liked }) => {
+            item.dataset.liked = liked ? 'true' : 'false';
+            item.dataset.likeCount = likes;
+            item.dataset.commentCount = comments;
+            item.dataset.shareCount = shares;
+            item.querySelector('[data-like-count]').textContent = likes;
+            item.querySelector('[data-comment-count]').textContent = comments;
+            item.querySelector('[data-share-count]').textContent = shares;
+            item.querySelector('[data-action="like"]').classList.toggle('is-active', liked);
+        };
+
+        const enhanceMediaCards = () => {
+            mediaItems.forEach(item => {
+                if (item.querySelector('.media-actions')) return;
+                const actions = document.createElement('div');
+                actions.className = 'media-actions';
+                actions.innerHTML = `
+                    <button class="media-action" type="button" data-action="like" aria-label="Like media"><i class="fas fa-heart"></i><span data-like-count>0</span></button>
+                    <button class="media-action" type="button" data-action="comment" aria-label="Comment on media"><i class="fas fa-comment"></i><span data-comment-count>0</span></button>
+                    <button class="media-action" type="button" data-action="share" aria-label="Share media"><i class="fas fa-share-nodes"></i><span data-share-count>0</span></button>
+                `;
+                item.appendChild(actions);
+
+                actions.querySelector('[data-action="like"]').addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    toggleLike(item);
+                });
+                actions.querySelector('[data-action="comment"]').addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    openComments(item);
+                });
+                actions.querySelector('[data-action="share"]').addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    shareMedia(item);
+                });
+            });
+        };
+
+        const loadSocialData = async () => {
+            enhanceMediaCards();
+            if (!supabaseClient) return;
+
+            const mediaIds = Array.from(mediaItems).map(getMediaId);
+            const [{ data: likes, error: likesError }, { data: comments, error: commentsError }, { data: shares, error: sharesError }] = await Promise.all([
+                supabaseClient.from('media_likes').select('media_id,user_id').in('media_id', mediaIds),
+                supabaseClient.from('media_comments').select('media_id').in('media_id', mediaIds),
+                supabaseClient.from('media_shares').select('media_id').in('media_id', mediaIds)
+            ]);
+
+            if (likesError || commentsError || sharesError) {
+                console.warn(likesError || commentsError || sharesError);
+                showToast('Run supabase-schema.sql to enable social interactions.');
+                return;
+            }
+
+            const likeCounts = new Map();
+            const commentCounts = new Map();
+            const shareCounts = new Map();
+            const likedByMe = new Set();
+
+            likes.forEach(like => {
+                likeCounts.set(like.media_id, (likeCounts.get(like.media_id) || 0) + 1);
+                if (currentUser && like.user_id === currentUser.id) likedByMe.add(like.media_id);
+            });
+            comments.forEach(comment => {
+                commentCounts.set(comment.media_id, (commentCounts.get(comment.media_id) || 0) + 1);
+            });
+            shares.forEach(share => {
+                shareCounts.set(share.media_id, (shareCounts.get(share.media_id) || 0) + 1);
+            });
+
+            mediaItems.forEach(item => {
+                const mediaId = getMediaId(item);
+                updateMediaActionUI(item, {
+                    likes: likeCounts.get(mediaId) || 0,
+                    comments: commentCounts.get(mediaId) || 0,
+                    shares: shareCounts.get(mediaId) || 0,
+                    liked: likedByMe.has(mediaId)
+                });
+            });
+
+            const activePreview = document.querySelector('.preview-panel');
+            const activePreviewItem = Array.from(mediaItems).find(item => getMediaId(item) === lightbox.dataset.mediaId);
+            if (activePreview && activePreviewItem) syncPreviewStats(activePreviewItem, activePreview);
+        };
+
+        const toggleLike = async (item) => {
+            if (!requireUser()) return;
+            const mediaId = getMediaId(item);
+            const liked = item.dataset.liked === 'true';
+            const count = Number(item.querySelector('[data-like-count]').textContent) || 0;
+            const comments = Number(item.querySelector('[data-comment-count]').textContent) || 0;
+            const shares = Number(item.querySelector('[data-share-count]').textContent) || 0;
+
+            if (liked) {
+                const { error } = await supabaseClient
+                    .from('media_likes')
+                    .delete()
+                    .eq('media_id', mediaId)
+                    .eq('user_id', currentUser.id);
+                if (error) return showToast(error.message);
+                updateMediaActionUI(item, { likes: Math.max(0, count - 1), comments, shares, liked: false });
+            } else {
+                const { error } = await supabaseClient
+                    .from('media_likes')
+                    .insert({ media_id: mediaId, user_id: currentUser.id });
+                if (error) return showToast(error.message);
+                updateMediaActionUI(item, { likes: count + 1, comments, shares, liked: true });
+            }
+        };
+
+        const renderComments = (comments = [], target = commentsList, emptyText = 'No comments yet. Be the first to start the conversation.') => {
+            if (!comments.length) {
+                target.innerHTML = `<p class="comments-empty preview-empty">${emptyText}</p>`;
+                return;
+            }
+
+            target.innerHTML = comments.map(comment => {
+                const profile = comment.profiles || {};
+                const avatar = escapeHTML(profile.avatar_url || 'assets/dp.jpg');
+                const username = escapeHTML(profile.username || '@fan');
+                return `
+                    <div class="${target.classList.contains('preview-comments') ? 'preview-comment' : 'comment-item'}">
+                        <img src="${avatar}" alt="">
+                        <div>
+                            <strong class="comment-meta">${username}</strong>
+                            <p class="comment-body">${escapeHTML(comment.body)}</p>
+                            <span class="preview-comment-time">Just now</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        const loadComments = async (item = activeCommentItem, target = commentsList) => {
+            if (!item || !supabaseClient) {
+                target.innerHTML = '<p class="comments-empty preview-empty">Connect Supabase to load public comments.</p>';
+                return;
+            }
+
+            const { data, error } = await supabaseClient
+                .from('media_comments')
+                .select('id, body, created_at, profiles(username, avatar_url)')
+                .eq('media_id', getMediaId(item))
+                .order('created_at', { ascending: true });
+
+            if (error) {
+                console.warn(error);
+                target.innerHTML = '<p class="comments-empty preview-empty">Run supabase-schema.sql to enable public comments.</p>';
+                return;
+            }
+
+            renderComments(data, target);
+        };
+
+        const openComments = async (item) => {
+            activeCommentItem = item;
+            commentsTitle.textContent = getMediaTitle(item);
+            commentForm.style.display = currentUser ? 'grid' : 'none';
+            openModal(commentsModal);
+            await loadComments();
+            if (!currentUser) showToast('Sign in to add a comment.');
+        };
+
+        const shareMedia = async (item) => {
+            const title = getMediaTitle(item);
+            const url = `${window.location.href.split('#')[0]}#${encodeURIComponent(getMediaId(item))}`;
+            try {
+                if (navigator.share) {
+                    await navigator.share({ title, text: title, url });
+                } else if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(url);
+                    showToast('Share link copied.');
+                } else {
+                    showToast('Copy this link: ' + url);
+                }
+
+                if (supabaseClient && currentUser) {
+                    await supabaseClient.from('media_shares').insert({ media_id: getMediaId(item), user_id: currentUser.id });
+                    const shares = Number(item.querySelector('[data-share-count]').textContent) || 0;
+                    updateMediaActionUI(item, {
+                        likes: Number(item.querySelector('[data-like-count]').textContent) || 0,
+                        comments: Number(item.querySelector('[data-comment-count]').textContent) || 0,
+                        shares: shares + 1,
+                        liked: item.dataset.liked === 'true'
+                    });
+                }
+            } catch (error) {
+                if (error.name !== 'AbortError') showToast('Could not share this media.');
+            }
+        };
+
+        const getSocialState = (item) => ({
+            likes: Number(item?.querySelector('[data-like-count]')?.textContent) || 0,
+            comments: Number(item?.querySelector('[data-comment-count]')?.textContent) || 0,
+            shares: Number(item?.querySelector('[data-share-count]')?.textContent) || 0,
+            liked: item?.dataset.liked === 'true'
+        });
+
+        const syncPreviewStats = (item, panel) => {
+            if (!item || !panel) return;
+            const state = getSocialState(item);
+            panel.querySelector('[data-preview-like-count]').textContent = state.likes;
+            panel.querySelector('[data-preview-comment-count]').textContent = state.comments;
+            panel.querySelector('[data-preview-share-count]').textContent = state.shares;
+            panel.querySelector('[data-preview-like]').classList.toggle('is-active', state.liked);
+        };
+
+        const createPreviewPanel = (item, title) => {
+            const panel = document.createElement('aside');
+            panel.className = 'preview-panel';
+            const state = getSocialState(item);
+
+            panel.innerHTML = `
+                <div class="preview-header">
+                    <div class="preview-author">
+                        <img src="assets/dp.jpg" alt="">
+                        <div>
+                            <strong>Juliana Rose</strong>
+                            <span>Exclusive Gallery</span>
+                        </div>
+                    </div>
+                    <div class="preview-more" aria-hidden="true">...</div>
+                </div>
+                <div class="preview-body">
+                    <div class="preview-caption-row">
+                        <img src="assets/dp.jpg" alt="">
+                        <div class="preview-caption-text">
+                            <strong>Juliana Rose</strong>
+                            <p>${escapeHTML(title)}</p>
+                            <span class="preview-caption-time">Just now</span>
+                        </div>
+                    </div>
+                    <div class="preview-comments"></div>
+                </div>
+                <div class="preview-actions">
+                    <div class="preview-action-row">
+                        <button type="button" data-preview-like aria-label="Like preview"><i class="far fa-heart"></i></button>
+                        <button type="button" data-preview-comment aria-label="Comment on preview"><i class="far fa-comment"></i></button>
+                        <button type="button" data-preview-share aria-label="Share preview"><i class="far fa-paper-plane"></i></button>
+                        <button class="preview-save" type="button" aria-label="Save preview"><i class="far fa-bookmark"></i></button>
+                    </div>
+                    <div class="preview-stats">
+                        <strong><span data-preview-like-count>${state.likes}</span> likes</strong>
+                        <span><span data-preview-comment-count>${state.comments}</span> public comments &middot; <span data-preview-share-count>${state.shares}</span> shares</span>
+                    </div>
+                </div>
+                <form class="preview-comment-form">
+                    <i class="far fa-face-smile" aria-hidden="true"></i>
+                    <label class="sr-only">Add a comment</label>
+                    <input type="text" maxlength="500" placeholder="Add a comment...">
+                    <button type="submit">Post</button>
+                </form>
+            `;
+
+            const previewComments = panel.querySelector('.preview-comments');
+            loadComments(item, previewComments);
+
+            panel.querySelector('[data-preview-like]').addEventListener('click', async () => {
+                await toggleLike(item);
+                syncPreviewStats(item, panel);
+            });
+
+            panel.querySelector('[data-preview-comment]').addEventListener('click', () => {
+                panel.querySelector('.preview-comment-form input').focus();
+            });
+
+            panel.querySelector('[data-preview-share]').addEventListener('click', async () => {
+                await shareMedia(item);
+                syncPreviewStats(item, panel);
+            });
+
+            panel.querySelector('.preview-save').addEventListener('click', () => {
+                showToast('Saved to your collection.');
+            });
+
+            panel.querySelector('.preview-comment-form').addEventListener('submit', async (event) => {
+                event.preventDefault();
+                if (!requireUser()) return;
+                const input = panel.querySelector('.preview-comment-form input');
+                const body = input.value.trim();
+                if (!body) return;
+
+                const { error } = await supabaseClient
+                    .from('media_comments')
+                    .insert({
+                        media_id: getMediaId(item),
+                        user_id: currentUser.id,
+                        body
+                    });
+
+                if (error) {
+                    showToast(error.message);
+                    return;
+                }
+
+                input.value = '';
+                const nextComments = (Number(item.querySelector('[data-comment-count]').textContent) || 0) + 1;
+                updateMediaActionUI(item, {
+                    ...getSocialState(item),
+                    comments: nextComments
+                });
+                syncPreviewStats(item, panel);
+                await loadComments(item, previewComments);
+            });
+
+            syncPreviewStats(item, panel);
+            return panel;
+        };
+
+        const formatTime = (seconds) => {
+            if (!Number.isFinite(seconds)) return '0:00';
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = Math.floor(seconds % 60).toString().padStart(2, '0');
+            return `${minutes}:${remainingSeconds}`;
+        };
+
+        const createIcon = (className) => {
+            const icon = document.createElement('i');
+            icon.className = className;
+            icon.setAttribute('aria-hidden', 'true');
+            return icon;
+        };
+
+        const createVideoPlayer = (source) => {
+            const player = document.createElement('div');
+            player.className = 'custom-video-player is-loading';
+
+            const video = document.createElement('video');
+            video.src = source;
+            video.className = 'lightbox-content';
+            video.playsInline = true;
+            video.preload = 'metadata';
+
+            const centerToggle = document.createElement('button');
+            centerToggle.className = 'video-center-toggle';
+            centerToggle.type = 'button';
+            centerToggle.setAttribute('aria-label', 'Play video');
+            const centerIconWrap = document.createElement('span');
+            centerIconWrap.appendChild(createIcon('fas fa-play'));
+            centerToggle.appendChild(centerIconWrap);
+
+            const loader = document.createElement('div');
+            loader.className = 'video-loader';
+
+            const controls = document.createElement('div');
+            controls.className = 'video-controls';
+
+            const playButton = document.createElement('button');
+            playButton.className = 'video-control-btn video-play';
+            playButton.type = 'button';
+            playButton.setAttribute('aria-label', 'Play video');
+            playButton.appendChild(createIcon('fas fa-play'));
+
+            const progress = document.createElement('input');
+            progress.className = 'video-progress';
+            progress.type = 'range';
+            progress.min = '0';
+            progress.max = '100';
+            progress.value = '0';
+            progress.step = '0.1';
+            progress.setAttribute('aria-label', 'Video progress');
+
+            const time = document.createElement('span');
+            time.className = 'video-time';
+            time.textContent = '0:00 / 0:00';
+
+            const muteButton = document.createElement('button');
+            muteButton.className = 'video-control-btn video-mute';
+            muteButton.type = 'button';
+            muteButton.setAttribute('aria-label', 'Mute video');
+            muteButton.appendChild(createIcon('fas fa-volume-high'));
+
+            const fullscreenButton = document.createElement('button');
+            fullscreenButton.className = 'video-control-btn video-fullscreen';
+            fullscreenButton.type = 'button';
+            fullscreenButton.setAttribute('aria-label', 'Fullscreen video');
+            fullscreenButton.appendChild(createIcon('fas fa-expand'));
+
+            controls.appendChild(playButton);
+            controls.appendChild(progress);
+            controls.appendChild(time);
+            controls.appendChild(muteButton);
+            controls.appendChild(fullscreenButton);
+
+            player.appendChild(video);
+            player.appendChild(centerToggle);
+            player.appendChild(loader);
+            player.appendChild(controls);
+
+            const setButtonIcon = (button, iconClass, label) => {
+                button.innerHTML = '';
+                button.appendChild(createIcon(iconClass));
+                button.setAttribute('aria-label', label);
+            };
+
+            const syncPlayState = () => {
+                const isPlaying = !video.paused && !video.ended;
+                player.classList.toggle('is-playing', isPlaying);
+                setButtonIcon(playButton, isPlaying ? 'fas fa-pause' : 'fas fa-play', isPlaying ? 'Pause video' : 'Play video');
+                centerIconWrap.innerHTML = '';
+                centerIconWrap.appendChild(createIcon(isPlaying ? 'fas fa-pause' : 'fas fa-play'));
+                centerToggle.setAttribute('aria-label', isPlaying ? 'Pause video' : 'Play video');
+            };
+
+            const togglePlay = () => {
+                if (video.paused || video.ended) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            };
+
+            const updateProgress = () => {
+                const duration = video.duration || 0;
+                const percent = duration ? (video.currentTime / duration) * 100 : 0;
+                progress.value = percent;
+                progress.style.setProperty('--progress', `${percent}%`);
+                time.textContent = `${formatTime(video.currentTime)} / ${formatTime(duration)}`;
+            };
+
+            centerToggle.addEventListener('click', togglePlay);
+            playButton.addEventListener('click', togglePlay);
+            video.addEventListener('click', togglePlay);
+            video.addEventListener('play', syncPlayState);
+            video.addEventListener('pause', syncPlayState);
+            video.addEventListener('ended', syncPlayState);
+            video.addEventListener('loadedmetadata', () => {
+                player.classList.remove('is-loading');
+                updateProgress();
+            });
+            video.addEventListener('waiting', () => player.classList.add('is-loading'));
+            video.addEventListener('playing', () => player.classList.remove('is-loading'));
+            video.addEventListener('timeupdate', updateProgress);
+
+            progress.addEventListener('input', () => {
+                if (!video.duration) return;
+                video.currentTime = (Number(progress.value) / 100) * video.duration;
+                updateProgress();
+            });
+
+            muteButton.addEventListener('click', () => {
+                video.muted = !video.muted;
+                setButtonIcon(muteButton, video.muted ? 'fas fa-volume-xmark' : 'fas fa-volume-high', video.muted ? 'Unmute video' : 'Mute video');
+            });
+
+            fullscreenButton.addEventListener('click', () => {
+                if (document.fullscreenElement) {
+                    document.exitFullscreen();
+                } else {
+                    player.requestFullscreen?.();
+                }
+            });
+
+            return player;
+        };
+
+        const openLightbox = (type, source, title = '', item = null) => {
+            lightboxContainer.innerHTML = '';
+            if (item) {
+                lightbox.dataset.mediaId = getMediaId(item);
+            } else {
+                delete lightbox.dataset.mediaId;
+            }
+            const viewer = document.createElement('div');
+            viewer.className = 'lightbox-viewer';
+            if (!item) viewer.classList.add('is-simple');
+            const mediaFrame = document.createElement('div');
+            mediaFrame.className = 'lightbox-media-frame';
+
+            if (type === 'image') {
+                const img = document.createElement('img');
+                img.src = source;
+                img.className = 'lightbox-content';
+                mediaFrame.appendChild(img);
+            } else {
+                mediaFrame.appendChild(createVideoPlayer(source));
+            }
+
+            viewer.appendChild(mediaFrame);
+
+            if (item) {
+                viewer.appendChild(createPreviewPanel(item, title));
+            } else if (title) {
+                const caption = document.createElement('div');
+                caption.className = 'lightbox-caption';
+
+                const kicker = document.createElement('span');
+                kicker.className = 'lightbox-caption-kicker';
+                kicker.textContent = type === 'video' ? 'Exclusive Video' : 'Exclusive Photo';
+
+                const captionTitle = document.createElement('span');
+                captionTitle.className = 'lightbox-caption-title';
+                captionTitle.textContent = title;
+
+                caption.appendChild(kicker);
+                caption.appendChild(captionTitle);
+                viewer.appendChild(caption);
+            }
+
+            lightboxContainer.appendChild(viewer);
+            lightbox.classList.add('active');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const findMediaFromHash = () => {
+            if (!window.location.hash) return null;
+            let mediaId = window.location.hash.slice(1);
+            try {
+                mediaId = decodeURIComponent(mediaId);
+            } catch (error) {
+                console.warn(error);
+            }
+
+            return Array.from(mediaItems).find(item => getMediaId(item) === mediaId || item.dataset.full === mediaId);
+        };
+
+        const openMediaItem = (item, updateHash = true) => {
+            if (!item) return;
+            const section = item.closest('.gallery-section');
+            const tab = section ? document.querySelector(`.tab-btn[data-target="${section.id}"]`) : null;
+            if (tab && !section.classList.contains('active')) activateTab(tab);
+
+            if (updateHash) {
+                const hash = encodeURIComponent(getMediaId(item));
+                if (window.location.hash.slice(1) !== hash) {
+                    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${hash}`);
+                }
+            }
+
+            openLightbox(item.dataset.type, item.dataset.full, getMediaTitle(item), item);
+        };
+
+        const openHashedMedia = () => {
+            const item = findMediaFromHash();
+            if (item) openMediaItem(item, false);
+        };
+
+        mediaItems.forEach(item => {
+            item.addEventListener('click', () => openMediaItem(item));
+        });
+
+        profileAvatar.addEventListener('click', () => openLightbox('image', profileAvatar.dataset.full));
+
+        authTrigger.addEventListener('click', () => {
+            switchAuthView('signin');
+            openModal(authModal);
+        });
+
+        userChip.addEventListener('click', () => {
+            switchAuthView('profile');
+            openModal(authModal);
+        });
+
+        signOutBtn.addEventListener('click', async () => {
+            if (!requireSupabase()) return;
+            await supabaseClient.auth.signOut();
+            currentUser = null;
+            currentProfile = null;
+            updateAuthUI();
+            await loadSocialData();
+            showToast('Signed out.');
+        });
+
+        document.querySelectorAll('[data-auth-view]').forEach(button => {
+            button.addEventListener('click', () => switchAuthView(button.dataset.authView));
+        });
+
+        document.querySelectorAll('[data-close-modal]').forEach(button => {
+            button.addEventListener('click', () => closeModal(document.getElementById(button.dataset.closeModal)));
+        });
+
+        [authModal, commentsModal].forEach(modal => {
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) closeModal(modal);
+            });
+        });
+
+        signInForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!requireSupabase()) return;
+            setAuthMessage('Signing in...');
+            const { error } = await supabaseClient.auth.signInWithPassword({
+                email: document.getElementById('signInEmail').value.trim(),
+                password: document.getElementById('signInPassword').value
+            });
+
+            if (error) {
+                setAuthMessage(error.message);
+                return;
+            }
+
+            await refreshAuthState();
+            closeModal(authModal);
+            showToast('Welcome back.');
+        });
+
+        signUpForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!requireSupabase()) return;
+
+            try {
+                const username = normalizeUsername(document.getElementById('signUpUsername').value);
+                setAuthMessage('Creating your account...');
+                const { data, error } = await supabaseClient.auth.signUp({
+                    email: document.getElementById('signUpEmail').value.trim(),
+                    password: document.getElementById('signUpPassword').value,
+                    options: { data: { username } }
+                });
+
+                if (error) throw error;
+
+                currentUser = data.session?.user || data.user || null;
+                if (data.session && currentUser) {
+                    const avatarUrl = await uploadAvatar(document.getElementById('signUpAvatar').files[0]);
+                    await upsertProfile(username, avatarUrl);
+                    await refreshAuthState();
+                    closeModal(authModal);
+                    showToast('Account created.');
+                } else {
+                    setAuthMessage('Check your email to confirm your account, then sign in to upload your custom profile picture.');
+                }
+            } catch (error) {
+                setAuthMessage(error.message);
+            }
+        });
+
+        profileForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!requireUser()) return;
+
+            try {
+                setAuthMessage('Saving profile...');
+                const username = normalizeUsername(profileUsername.value);
+                const avatarUrl = await uploadAvatar(profileAvatarInput.files[0]);
+                await upsertProfile(username, avatarUrl);
+                await refreshAuthState();
+                setAuthMessage('Profile saved.');
+                showToast('Profile updated.');
+            } catch (error) {
+                setAuthMessage(error.message);
+            }
+        });
+
+        commentForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!requireUser() || !activeCommentItem) return;
+
+            const body = commentBody.value.trim();
+            if (!body) return;
+
+            const { error } = await supabaseClient
+                .from('media_comments')
+                .insert({
+                    media_id: getMediaId(activeCommentItem),
+                    user_id: currentUser.id,
+                    body
+                });
+
+            if (error) {
+                showToast(error.message);
+                return;
+            }
+
+            commentBody.value = '';
+            await loadComments();
+            await loadSocialData();
+        });
+
+        newsletterForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (!newsletterForm.checkValidity()) {
+                newsletterForm.reportValidity();
+                return;
+            }
+
+            const submitButton = newsletterForm.querySelector('.newsletter-submit');
+            newsletterMessage.textContent = 'You are subscribed. Watch your inbox for the next drop.';
+            submitButton.textContent = 'Subscribed';
+            newsletterForm.reset();
+        });
+
+        const close = () => {
+            const mediaId = lightbox.dataset.mediaId;
+            lightbox.classList.remove('active');
+            lightbox.setAttribute('aria-hidden', 'true');
+            lightboxContainer.innerHTML = '';
+            delete lightbox.dataset.mediaId;
+            document.body.style.overflow = 'auto';
+
+            if (mediaId && window.location.hash) {
+                let hash = window.location.hash.slice(1);
+                try {
+                    hash = decodeURIComponent(hash);
+                } catch (error) {
+                    console.warn(error);
+                }
+                if (hash === mediaId) {
+                    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+                }
+            }
+        };
+        document.getElementById('closeLightbox').addEventListener('click', close);
+        lightbox.addEventListener('click', (e) => { if(e.target === lightbox) close(); });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && lightbox.classList.contains('active')) {
+                close();
+            } else if (event.key === 'Escape') {
+                [authModal, commentsModal].forEach(modal => {
+                    if (modal.classList.contains('active')) closeModal(modal);
+                });
+            }
+        });
+
+        enhanceMediaCards();
+        window.addEventListener('hashchange', openHashedMedia);
+        window.requestAnimationFrame(openHashedMedia);
+        refreshAuthState();
+        if (supabaseClient) {
+            supabaseClient.auth.onAuthStateChange(() => refreshAuthState());
+        }
+    </script>
+</body>
+</html>
